@@ -17,10 +17,12 @@ class Agent:
         self.instructions = instructions
         self.model_service = model_service
         self.tools = tools or {}
+
         self.MAX_STEPS = max_steps
         self.steps = 0
 
     def _consume_step(self):
+
         if self.steps >= self.MAX_STEPS:
             raise RuntimeError(
                 f"{self.name} reached its maximum step limit"
@@ -29,6 +31,7 @@ class Agent:
         self.steps += 1
 
     async def think(self, task: str) -> str:
+
         self._consume_step()
 
         prompt = f"""
@@ -47,6 +50,7 @@ Task:
         return await self.model_service.generate(prompt)
 
     async def execute_tool(self, tool_name: str, **kwargs):
+
         if tool_name not in self.tools:
             raise ValueError(
                 f"{self.name} does not have access to {tool_name}"
@@ -61,7 +65,9 @@ def agentAsTool(
     agent_factory: Callable[[], Agent],
     handler: Callable[..., Awaitable[Any]]
 ):
+
     async def run_agent(*args, **kwargs):
+
         agent = agent_factory()
         agent.steps = 0
 
