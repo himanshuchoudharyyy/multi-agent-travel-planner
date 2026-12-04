@@ -248,6 +248,3 @@ The application demonstrates multi-agent coordination, tool execution, parallel 
 - Add user authentication.
 - Improve agent observability and error handling.
 
-## License
-
-This project is available for educational and demonstration purposes.
